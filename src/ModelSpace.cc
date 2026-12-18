@@ -43,39 +43,51 @@ std::map<std::string, std::vector<std::string>> ModelSpace::ValenceSpaces{
     {"jj45", {"Ni78", "p0f5", "p1p3", "p1p1", "p0g9", "n0g7", "n1d5", "n1d3", "n2s1", "n0h11"}},
     {"jj55", {"Sn100", "p0g7", "p1d5", "p1d3", "p2s1", "p0h11", "n0g7", "n1d5", "n1d3", "n2s1", "n0h11"}},
     {"jj56", {"Sn132", "p0g7", "p1d5", "p1d3", "p2s1", "p0h11", "n0h9", "n1f7", "n1f5", "n2p3", "n2p1", "n0i13"}},
-    {"Ca28_sdSemiMagic-shell", {"Ca28", "n0d5", "n0d3", "n1s1"}},
-    {"Ca40_fpg9SemiMagic-shell", {"Ca40", "n0f7", "n0f5", "n1p3", "n1p1", "n0g9"}},
-    {"Ca40_fpSemiMagic-shell", {"Ca40", "n0f7", "n0f5", "n1p3", "n1p1"}},
-    {"Ca70_fpProtonSemiMagic-shell", {"Ca70", "p0f7", "p0f5", "p1p3", "p1p1"}},
-
-    {"pfhi13NR-shell", {"Pb164", "p2p3", "n2p3", "p2p1", "n2p1", "p1f5", "n1f5", "p1f7", "n1f7", "p0h9", "n0h9", "p0i13", "n0i13"}},
-    {"pfhi13sdgij15NR-shell", {"Pb208", "p2p3", "n3s1", "p2p1", "n2d5", "p1f5", "n2d3", "p1f7", "n1g9", "p0h9", "n1g7", "p0i13", "n0i11", "n0j15"}}, // pfh + 0i13  for proton and sdgi +j15 for neutron, nuclei above lead208
-
-    {"sdgh11pfhi13NR-shell", {"Sn132", "p0h11", "p0g7", "p1d5", "p1d3", "p2s1", "n2p3", "n2p1", "n1f5", "n1f7", "n0h9", "n0i13"}},           // pfh + 0i13  for nuclei below lead208
-    {"sdgh11pfhi13NRfr-shell", {"Sn140", "p0h11", "p0g7", "p1d5", "p1d3", "p2s1", "n2p3", "n2p1", "n1f5", "n0h9", "n0i13"}},                 // pfh + 0i13  for nuclei below lead208 remove n1f7
-    {"sdgh11sdgij15NR-shell", {"Sn176", "p0h11", "p0g7", "p1d5", "p1d3", "p2s1", "n3s1", "n2d5", "n2d3", "n1g9", "n1g7", "n0i11", "n0j15"}}, // sdg h11  for proton and sdgi +j15 for neutron, nuclei above lead208
-
-    {"Pb208sdgij15NRSemiMagic-shell", {"Pb208", "n3s1", "n2d5", "n2d3", "n1g9", "n1g7", "n0i11", "n0j15"}}, //  sdgi +j15 for neutron, nuclei above lead isotone chain
-    {"Pb164pfhi13NRSemiMagic-shell", {"Pb164", "n2p3", "n2p1", "n1f5", "n1f7", "n0h9", "n0i13"}},           //  Pb chain pfh + 0i13 for nuclei below lead208
-
-    {"pfhi13_ProtonSemiMagic", {"Pb208", "p2p3", "p2p1", "p1f5", "p1f7", "p0h9", "p0i13"}},
-    {"sdgh11_ProtonSemiMagic", {"Sn176", "p0h11", "p0g7", "p1d5", "p1d3", "p2s1"}}, // sdg h11  for proton
-
-    {"pfhi13NR_NeutronSemiMagic", {"Sn132", "n2p3", "n2p1", "n1f5", "n1f7", "n0h9", "n0i13"}}, // for Sn isotopes above Sn132
-    {"sdgh11_NeutronSn100SemiMagic", {"Sn100", "n0h11", "n0g7", "n1d5", "n1d3", "n2s1"}},      // for Sn isotopes between Sn100 and Sn132
-
-    {"Zr68_pfg9_NeutronSemiMagic", {"Zr68", "n0g9", "n0f5", "n1p3", "n1p1"}},          // for Zr isotopes between Zr68 and Zr90
-    {"Zr90_sdg9_NeutronSemiMagic", {"Zr90", "n0h11", "n0g7", "n1d5", "n1d3", "n2s1"}}, // for Zr isotopes between Zr90 and Zr122
+//    {"Ca28_sdSemiMagic-shell", {"Ca28", "n0d5", "n0d3", "n1s1"}},
+//    {"Ca40_fpg9SemiMagic-shell", {"Ca40", "n0f7", "n0f5", "n1p3", "n1p1", "n0g9"}},
+//    {"Ca40_fpSemiMagic-shell", {"Ca40", "n0f7", "n0f5", "n1p3", "n1p1"}},
+//    {"Ca70_fpProtonSemiMagic-shell", {"Ca70", "p0f7", "p0f5", "p1p3", "p1p1"}},
+//
+//    {"pfhi13NR-shell", {"Pb164", "p2p3", "n2p3", "p2p1", "n2p1", "p1f5", "n1f5", "p1f7", "n1f7", "p0h9", "n0h9", "p0i13", "n0i13"}},
+//    {"pfhi13sdgij15NR-shell", {"Pb208", "p2p3", "n3s1", "p2p1", "n2d5", "p1f5", "n2d3", "p1f7", "n1g9", "p0h9", "n1g7", "p0i13", "n0i11", "n0j15"}}, // pfh + 0i13  for proton and sdgi +j15 for neutron, nuclei above lead208
+//
+//    {"sdgh11pfhi13NR-shell", {"Sn132", "p0h11", "p0g7", "p1d5", "p1d3", "p2s1", "n2p3", "n2p1", "n1f5", "n1f7", "n0h9", "n0i13"}},           // pfh + 0i13  for nuclei below lead208
+//    {"sdgh11pfhi13NRfr-shell", {"Sn140", "p0h11", "p0g7", "p1d5", "p1d3", "p2s1", "n2p3", "n2p1", "n1f5", "n0h9", "n0i13"}},                 // pfh + 0i13  for nuclei below lead208 remove n1f7
+//    {"sdgh11sdgij15NR-shell", {"Sn176", "p0h11", "p0g7", "p1d5", "p1d3", "p2s1", "n3s1", "n2d5", "n2d3", "n1g9", "n1g7", "n0i11", "n0j15"}}, // sdg h11  for proton and sdgi +j15 for neutron, nuclei above lead208
+//
+//    {"Pb208sdgij15NRSemiMagic-shell", {"Pb208", "n3s1", "n2d5", "n2d3", "n1g9", "n1g7", "n0i11", "n0j15"}}, //  sdgi +j15 for neutron, nuclei above lead isotone chain
+//    {"Pb164pfhi13NRSemiMagic-shell", {"Pb164", "n2p3", "n2p1", "n1f5", "n1f7", "n0h9", "n0i13"}},           //  Pb chain pfh + 0i13 for nuclei below lead208
+//
+//    {"pfhi13_ProtonSemiMagic", {"Pb208", "p2p3", "p2p1", "p1f5", "p1f7", "p0h9", "p0i13"}},
+//    {"sdgh11_ProtonSemiMagic", {"Sn176", "p0h11", "p0g7", "p1d5", "p1d3", "p2s1"}}, // sdg h11  for proton
+//
+//    {"pfhi13NR_NeutronSemiMagic", {"Sn132", "n2p3", "n2p1", "n1f5", "n1f7", "n0h9", "n0i13"}}, // for Sn isotopes above Sn132
+//    {"sdgh11_NeutronSn100SemiMagic", {"Sn100", "n0h11", "n0g7", "n1d5", "n1d3", "n2s1"}},      // for Sn isotopes between Sn100 and Sn132
+//
+//    {"Zr68_pfg9_NeutronSemiMagic", {"Zr68", "n0g9", "n0f5", "n1p3", "n1p1"}},          // for Zr isotopes between Zr68 and Zr90
+//    {"Zr90_sdg9_NeutronSemiMagic", {"Zr90", "n0h11", "n0g7", "n1d5", "n1d3", "n2s1"}}, // for Zr isotopes between Zr90 and Zr122
 
 };
 
-ModelSpace::ModelSpace()
-    : Emax(0), E2max(0), E3max(0), Lmax(9999), Lmax2(9999), Lmax3(9999), OneBodyJmax(0), TwoBodyJmax(0), ThreeBodyJmax(0), EmaxUnocc(0), emax_3body_(0), dE3max(999), occnat3cut(-1.0), norbits(0), norbits_3body_(0),
-      hbar_omega(20), target_mass(16), sixj_has_been_precalculated(false), ninej_has_been_precalculated(false), moshinsky_has_been_precalculated(false),
-      scalar_transform_first_pass(true), scalar3b_transform_first_pass(true), tensor_transform_first_pass(40, true), single_species(false), nTwoBodyChannels(0), nThreeBodyChannels(0)
+// If we don't want the reference to be the core
+ModelSpace::ModelSpace(int emax)
+    : Emax(emax), E2max(2 * emax), E3max(std::min(14, 3 * emax)), Lmax(emax), Lmax2(emax), Lmax3(emax), OneBodyJmax(0), TwoBodyJmax(0), ThreeBodyJmax(0),
+      EmaxUnocc(emax), emax_3body_(emax), dE3max(999), occnat3cut(-1.0), norbits(0), norbits_3body_(0), hbar_omega(20), target_mass(16), nTwoBodyChannels(0), nThreeBodyChannels(0),
+      sixj_has_been_precalculated(false), ninej_has_been_precalculated(false), moshinsky_has_been_precalculated(false), scalar_transform_first_pass(true),
+      scalar3b_transform_first_pass(true), tensor_transform_first_pass(40, true), single_species(false),
+      six_j_cache_2b_(2 * emax + 1)
 {
-  //   SetUpOrbits();
-  //  std::cout << "In default constructor" << std::endl;
+}
+
+//ModelSpace::ModelSpace()
+//    : Emax(0), E2max(0), E3max(0), Lmax(9999), Lmax2(9999), Lmax3(9999), OneBodyJmax(0), TwoBodyJmax(0), ThreeBodyJmax(0), EmaxUnocc(0), emax_3body_(0), dE3max(999), occnat3cut(-1.0), norbits(0), norbits_3body_(0),
+//      hbar_omega(20), target_mass(16), sixj_has_been_precalculated(false), ninej_has_been_precalculated(false), moshinsky_has_been_precalculated(false),
+//      scalar_transform_first_pass(true), scalar3b_transform_first_pass(true), tensor_transform_first_pass(40, true), single_species(false), nTwoBodyChannels(0), nThreeBodyChannels(0)
+//{
+//}
+ModelSpace::ModelSpace()
+    : ModelSpace(0)
+{
 }
 
 ModelSpace::ModelSpace(const ModelSpace &ms)
@@ -116,6 +128,7 @@ ModelSpace::ModelSpace(const ModelSpace &ms)
     tbc_cc.modelspace = this;
 }
 
+/*
 ModelSpace::ModelSpace(ModelSpace &&ms)
     : Emax(ms.Emax), E2max(ms.E2max), E3max(ms.E3max), Lmax(ms.Lmax), Lmax2(ms.Lmax2), Lmax3(ms.Lmax3),
       OneBodyJmax(ms.OneBodyJmax), TwoBodyJmax(ms.TwoBodyJmax), ThreeBodyJmax(ms.ThreeBodyJmax), EmaxUnocc(ms.EmaxUnocc), emax_3body_(ms.emax_3body_),
@@ -157,11 +170,14 @@ ModelSpace::ModelSpace(ModelSpace &&ms)
   for (TwoBodyChannel_CC &tbc_cc : ms.TwoBodyChannels_CC)
     tbc_cc.modelspace = NULL;
 }
+*/
 
+/*
 // orbit std::string representation is e.g. p0f7
 // Assumes that the core is hole states that aren't in the valence space.
 ModelSpace::ModelSpace(int emax, std::vector<std::string> hole_list, std::vector<std::string> valence_list)
-    : Emax(emax), E2max(2 * emax), E3max(std::min(14, 3 * emax)), Lmax(emax), Lmax2(emax), Lmax3(emax), OneBodyJmax(0), TwoBodyJmax(0), ThreeBodyJmax(0), EmaxUnocc(emax), emax_3body_(emax), dE3max(999), occnat3cut(-1.0), norbits(0), norbits_3body_(0), hbar_omega(20), target_mass(16), nTwoBodyChannels(0), nThreeBodyChannels(0),
+    : Emax(emax), E2max(2 * emax), E3max(std::min(14, 3 * emax)), Lmax(emax), Lmax2(emax), Lmax3(emax), OneBodyJmax(0), TwoBodyJmax(0), ThreeBodyJmax(0),
+      EmaxUnocc(emax), emax_3body_(emax), dE3max(999), occnat3cut(-1.0), norbits(0), norbits_3body_(0), hbar_omega(20), target_mass(16), nTwoBodyChannels(0), nThreeBodyChannels(0),
       sixj_has_been_precalculated(false), ninej_has_been_precalculated(false), moshinsky_has_been_precalculated(false),
       scalar_transform_first_pass(true), scalar3b_transform_first_pass(true), tensor_transform_first_pass(40, true), single_species(false),
       six_j_cache_2b_(2 * emax + 1)
@@ -169,15 +185,10 @@ ModelSpace::ModelSpace(int emax, std::vector<std::string> hole_list, std::vector
   //   SetUpOrbits();
   Init(emax, hole_list, hole_list, valence_list); // Init version 3  (int, vector<string>, vector<string>, vector<string> )
 }
-
-// If we don't want the reference to be the core
-ModelSpace::ModelSpace(int emax, std::vector<std::string> hole_list, std::vector<std::string> core_list, std::vector<std::string> valence_list)
-    : Emax(emax), E2max(2 * emax), E3max(std::min(14, 3 * emax)), Lmax(emax), Lmax2(emax), Lmax3(emax), OneBodyJmax(0), TwoBodyJmax(0), ThreeBodyJmax(0), EmaxUnocc(emax), emax_3body_(emax), dE3max(999), occnat3cut(-1.0), norbits(0), norbits_3body_(0), hbar_omega(20), target_mass(16), nTwoBodyChannels(0), nThreeBodyChannels(0),
-      sixj_has_been_precalculated(false), ninej_has_been_precalculated(false), moshinsky_has_been_precalculated(false), scalar_transform_first_pass(true), scalar3b_transform_first_pass(true), tensor_transform_first_pass(40, true), single_species(false),
-      six_j_cache_2b_(2 * emax + 1)
+*/
+ModelSpace::ModelSpace(int emax, std::vector<std::string> hole_list, std::vector<std::string> valence_list)
+    : ModelSpace(emax, hole_list, hole_list, valence_list )
 {
-  //   SetUpOrbits();
-  Init(emax, hole_list, core_list, valence_list); // Init version 3  (int, vector<string>, vector<string>, vector<string> )
 }
 
 // Most convenient interface
@@ -186,15 +197,100 @@ ModelSpace::ModelSpace(int emax, std::string reference, std::string valence)
 {
 }
 
+
+//// If we don't want the reference to be the core
+//ModelSpace::ModelSpace(int emax, std::vector<std::string> hole_list, std::vector<std::string> core_list, std::vector<std::string> valence_list)
+//    : Emax(emax), E2max(2 * emax), E3max(std::min(14, 3 * emax)), Lmax(emax), Lmax2(emax), Lmax3(emax), OneBodyJmax(0), TwoBodyJmax(0), ThreeBodyJmax(0),
+//     EmaxUnocc(emax), emax_3body_(emax), dE3max(999), occnat3cut(-1.0), norbits(0), norbits_3body_(0), hbar_omega(20), target_mass(16), nTwoBodyChannels(0), nThreeBodyChannels(0),
+//      sixj_has_been_precalculated(false), ninej_has_been_precalculated(false), moshinsky_has_been_precalculated(false), scalar_transform_first_pass(true),
+//      scalar3b_transform_first_pass(true), tensor_transform_first_pass(40, true), single_species(false),
+//      six_j_cache_2b_(2 * emax + 1)
+//{
+//  Init(emax, hole_list, core_list, valence_list); // Init version 3  (int, vector<string>, vector<string>, vector<string> )
+//}
+// If we don't want the reference to be the core
+ModelSpace::ModelSpace(int emax, std::vector<std::string> hole_list, std::vector<std::string> core_list, std::vector<std::string> valence_list)
+    : ModelSpace(emax)
+{
+   Initialize( emax, hole_list, core_list, valence_list);
+//  std::cout << "Creating a model space with Emax = " << Emax << "  and hole orbits [";
+//  for (auto &h : hole_list)     std::cout << h << " ";
+//  std::cout << "]   and core orbits [";
+//  for (auto &c : core_list)   std::cout << c << " ";
+//  std::cout << "]   and valence orbits [";
+//  for (auto &v : valence_list)  std::cout << v << " ";
+//  std::cout << "]" << std::endl;
+//  std::map<std::array<int, 4>, double> hole_map;
+//  std::set<std::array<int, 4>> core_set, valence_set;
+//  for (auto &h : String2Qnumbers(hole_list))    hole_map[h] = 1.0;
+//  for (auto c :  String2Qnumbers(core_list))    core_set.insert(c);
+//  for (auto v :  String2Qnumbers(valence_list)) valence_set.insert(v);
+//  Init(hole_map, core_set, valence_set); // call Init version 0  (map, set, set )
+}
+
+
+
+ModelSpace::ModelSpace(int emax, int emax_3body, std::string reference, std::string valence)
+    : ModelSpace(emax)
+{
+  emax_3body_ = emax_3body;
+
+  Initialize(emax, reference, valence);
+//  GetAZfromString(reference, Aref, Zref);
+//  auto hole_list = GetOrbitsAZ(Aref, Zref);
+//  std::set<std::array<int,4>> core_set, valence_set;
+//  GetValenceFromString(valence, core_set, valence_set);
+//
+//  Init( hole_list, core_set, valence_set );
+
+//  Init(emax, reference, valence); // Init version 1  (int, string, string )
+}
+
+
+void ModelSpace::Initialize(int emax, std::string reference, std::string valence)
+{
+  Emax=emax;
+  GetAZfromString(reference, Aref, Zref);
+  auto hole_list = GetOrbitsAZ(Aref, Zref);
+  std::set<std::array<int,4>> core_set, valence_set;
+  GetValenceFromString(valence, core_set, valence_set);
+
+  Init( hole_list, core_set, valence_set );
+
+}
+
+void ModelSpace::Initialize(int emax, std::vector<std::string> hole_list, std::vector<std::string> core_list, std::vector<std::string> valence_list)
+{
+  Emax=emax;
+  std::cout << "Creating a model space with Emax = " << Emax << "  and hole orbits [";
+  for (auto &h : hole_list)     std::cout << h << " ";
+  std::cout << "]   and core orbits [";
+  for (auto &c : core_list)   std::cout << c << " ";
+  std::cout << "]   and valence orbits [";
+  for (auto &v : valence_list)  std::cout << v << " ";
+  std::cout << "]" << std::endl;
+  std::map<std::array<int, 4>, double> hole_map;
+  std::set<std::array<int, 4>> core_set, valence_set;
+  for (auto &h : String2Qnumbers(hole_list))    hole_map[h] = 1.0;
+  for (auto c :  String2Qnumbers(core_list))    core_set.insert(c);
+  for (auto v :  String2Qnumbers(valence_list)) valence_set.insert(v);
+  Init(hole_map, core_set, valence_set); // call Init version 0  (map, set, set )
+}
+
+
+/*
 ModelSpace::ModelSpace(int emax, int emax_3body, std::string reference, std::string valence)
     : Emax(emax), E2max(2 * emax), E3max(std::min(14, 3 * emax)), Lmax(emax), Lmax2(emax), Lmax3(emax), OneBodyJmax(0), TwoBodyJmax(0), ThreeBodyJmax(0), EmaxUnocc(emax), emax_3body_(emax_3body),
       dE3max(999), occnat3cut(-1.0), hbar_omega(20), nTwoBodyChannels(0), nThreeBodyChannels(0),
-      sixj_has_been_precalculated(false), ninej_has_been_precalculated(false), moshinsky_has_been_precalculated(false), scalar_transform_first_pass(true), scalar3b_transform_first_pass(true), tensor_transform_first_pass(40, true), single_species(false),
-      six_j_cache_2b_(2 * emax + 1)
+      sixj_has_been_precalculated(false), ninej_has_been_precalculated(false), moshinsky_has_been_precalculated(false), scalar_transform_first_pass(true),
+      scalar3b_transform_first_pass(true), tensor_transform_first_pass(40, true), single_species(false), six_j_cache_2b_(2 * emax + 1)
 {
   Init(emax, reference, valence); // Init version 1  (int, string, string )
 }
+*/
 
+// IS THIS EVER USED??
+/*
 ModelSpace::ModelSpace(int emax, std::string valence)
     : Emax(emax), E2max(2 * emax), E3max(std::min(14, 3 * emax)), Lmax(emax), Lmax2(emax), Lmax3(emax), OneBodyJmax(0), TwoBodyJmax(0), ThreeBodyJmax(0), EmaxUnocc(emax), emax_3body_(emax), dE3max(999), occnat3cut(-1.0), hbar_omega(20),
       sixj_has_been_precalculated(false), ninej_has_been_precalculated(false), moshinsky_has_been_precalculated(false), scalar_transform_first_pass(true), scalar3b_transform_first_pass(true), tensor_transform_first_pass(40, true), single_species(false),
@@ -206,10 +302,12 @@ ModelSpace::ModelSpace(int emax, std::string valence)
   else                                     // no valence space. we've got a single-reference.
     Init(emax, valence, valence);          // Init version 1  ( int, string, string )
 }
+*/
 
 // Specify the reference and either the core or valence
 // This is the most convenient interface
 // Init version 1  (int, string, string)
+/*
 void ModelSpace::Init(int emax, std::string reference, std::string valence)
 {
 
@@ -219,7 +317,9 @@ void ModelSpace::Init(int emax, std::string reference, std::string valence)
   auto hole_list = GetOrbitsAZ(Aref, Zref);
   Init(emax, hole_list, valence); // calls  Init version 2 (int, map, string)
 }
+*/
 
+/*
 // Init version 2  (int, map<array,double>, string)
 void ModelSpace::Init(int emax, std::map<std::array<int, 4>, double> hole_list, std::string valence)
 {
@@ -288,10 +388,85 @@ void ModelSpace::Init(int emax, std::map<std::array<int, 4>, double> hole_list, 
 
   Init(hole_list, core_list, valence_list); // call Init version 0  ( map, set, set )
 }
+*/
+
+void ModelSpace::GetValenceFromString( std::string valence ,std::set<std::array<int,4>>& core_list, std::set<std::array<int,4>>& valence_list )
+{
+//  std::set<std::array<int, 4>> valence_list,core_list;
+
+  if (valence == "0hw-shell")
+  {
+    Get0hwSpace(Aref, Zref, core_list, valence_list);
+  }
+  else if (valence == "jj-shell")
+  {
+    GetjjSpace(Aref, Zref, core_list, valence_list);
+  }
+  else if (valence == "atomic")
+  {
+    GetAtomicValenceSpace(Aref, core_list, valence_list);
+  }
+  else if (valence.find(",") != std::string::npos) // interpet as a comma-separated list of core followed by valence orbits
+  {
+    ParseCommaSeparatedValenceSpace(valence, core_list, valence_list);
+  }
+  else if (valence.find("FCI") != std::string::npos) // FCI space, so no core, all orbits are valence.
+  {
+
+    for (int N = 0; N <= Emax; ++N)
+    {
+      int dl=2;
+      if (system=="atomic") dl=1;
+      for (int l = std::min(N,Lmax); l >= 0; l -= dl)
+      {
+//        if (l > Lmax)
+//          continue;
+        int n = (N - l) / 2;
+        if (system=="atomic") n = N-l;
+        for (int j2 = 2 * l + 1; j2 >= 2 * l - 1 and j2 > 0; j2 -= 2)
+        {
+          int tz_max = single_species ? -1 : +1;
+          for (int tz = -1; tz <= tz_max; tz += 2)
+          {
+            // check if this is a non-hole-type orbit and if we're above the EmaxUnocc cut.
+            if ((N > EmaxUnocc) and (hole_quantum_numbers.find({l, j2}) == hole_quantum_numbers.end()))
+              continue;
+            valence_list.insert({n, l, j2, tz});
+          }
+        }
+      }
+    }
+  }
+  else // check if it's one of the pre-defined spaces
+  {
+    auto itval = ValenceSpaces.find(valence);
+    std::string core_str;
+
+    if (itval != ValenceSpaces.end()) // we've got a valence space
+    {
+      core_str = itval->second[0];
+      std::vector<std::string> vstrings(itval->second.begin() + 1, itval->second.end());
+      std::vector<std::array<int, 4>> vvec = String2Qnumbers(vstrings);
+      for (auto v : vvec)
+        valence_list.insert(v);
+    }
+    else // no valence space. we've got a single-reference.
+    {
+      core_str = valence;
+    }
+
+    double Ac,Zc;
+    GetAZfromString(core_str, Ac, Zc);
+    for (auto &it_core : GetOrbitsAZ(Ac, Zc))
+      core_list.insert(it_core.first);
+  }
+
+}
 
 // Specify the model space with std::strings of orbit lists.
 // Less convenient, but more flexible
 /// Init version 3 (int ,vector<string>, vector<string>, vector<string> )
+/*
 void ModelSpace::Init(int emax, std::vector<std::string> hole_list, std::vector<std::string> core_list, std::vector<std::string> valence_list)
 {
   std::cout << "Creating a model space with Emax = " << Emax << "  and hole orbits [";
@@ -315,8 +490,100 @@ void ModelSpace::Init(int emax, std::vector<std::string> hole_list, std::vector<
     hole_map[h] = 1.0;
   Init(hole_map, core_set, valence_set); // call Init version 0  (map, set, set )
 }
+*/
 
-void ModelSpace::Init_occ_from_file(int emax, std::string valence, std::string occ_file)
+
+// This is the Init which should inevitably be called
+void ModelSpace::Init(std::map<std::array<int, 4>, double> hole_list, std::set<std::array<int, 4>> core_list, std::set<std::array<int, 4>> valence_list)
+{
+
+  ClearVectors();
+  OneBodyJmax = 0;
+  TwoBodyJmax = 0;
+  ThreeBodyJmax = 0;
+  nTwoBodyChannels = 0;
+
+  // Make sure no orbits are both core and valence
+  for (auto &c : core_list)
+  {
+    if (find(valence_list.begin(), valence_list.end(), c) != valence_list.end())
+      std::cout << "!!!!!!!!!!!!! ModelSpace::Init : Conflicting definition. Orbit (" << c[0] << " " << c[1] << " " << c[2] << " " << c[3] << ") is in core and valence spaces." << std::endl;
+  }
+
+  std::vector<int> IsospinList = {-1, 1};
+  if (single_species)
+    IsospinList.pop_back(); // just use tz = -1 in this case
+
+//  Orbits.resize(0);
+//  OrbitLookup.clear(); // if we've resized Orbits to zero, there's nothing to point to or look up...
+
+  for (int N = 0; N <= Emax; ++N)
+  {
+    int dl = 2;
+    if (system=="atomic") dl=1;
+    for (int l = std::min(N,Lmax); l >= 0; l -= dl)
+    {
+//      if (l > Lmax)
+//        continue;
+      int n = (N - l) / 2;
+      if (system=="atomic") n = N-l;
+      for (int j2 = 2 * l + 1; j2 >= 2 * l - 1 and j2 > 0; j2 -= 2)
+      {
+        for (int tz : IsospinList)
+        {
+          // check if this is a non-hole-type orbit and if we're above the EmaxUnocc cut.
+
+          if (((N) > EmaxUnocc) and (hole_quantum_numbers.find({l, j2}) == hole_quantum_numbers.end()))
+            continue;
+
+          double occ = (hole_list.find({n, l, j2, tz}) != hole_list.end()) ? hole_list.at({n, l, j2, tz}) : 0;
+          int cvq = 2;
+          if (core_list.find({n, l, j2, tz}) != core_list.end())
+            cvq = 0;
+          else if (valence_list.find({n, l, j2, tz}) != valence_list.end())
+            cvq = 1;
+
+          AddOrbit(n, l, j2, tz, occ, cvq); // First, add the orbit to make sure it's in the lookup tables
+        }
+      }
+    }
+  }
+  norbits = all_orbits.size();
+  norbits_3body_ = orbits_3body_space_.size();
+
+  Aref = GetAref();
+  Zref = GetZref();
+  Acore = GetAcore();
+  Zcore = GetZcore();
+
+  FindEFermi();
+  SetTargetMass(Aref);
+  SetTargetZ(Zref);
+  SetupKets();
+  Setup3bKets();
+}
+
+
+
+//void ModelSpace::InitSingleSpecies(int emax, std::string reference, std::string valence)
+void ModelSpace::InitSingleSpecies( std::string reference, std::string valence)
+{
+  single_species = true;
+  ClearVectors();
+  GetAZfromString(reference, Aref, Zref);
+  std::map<std::array<int, 4>, double> hole_list = GetOrbitsAZ(Aref, Zref);
+
+  std::set<std::array<int,4>> core_set, valence_set;
+  GetValenceFromString(valence, core_set, valence_set);
+
+  Init( hole_list, core_set, valence_set );
+
+//  Init(emax, hole_list, valence);
+}
+
+
+
+void ModelSpace::Init_occ_from_file( std::string valence, std::string occ_file)
 {
   double occ;
   std::map<std::array<int, 4>, double> hole_list;
@@ -351,84 +618,33 @@ void ModelSpace::Init_occ_from_file(int emax, std::string valence, std::string o
     }
   }
 
-  Init(emax, hole_list, valence); // call Init version  2 ( int, map, string )
+  std::set<std::array<int,4>> core_set, valence_set;
+  GetValenceFromString(valence, core_set, valence_set);
+
+  Init( hole_list, core_set, valence_set );
+
 }
 
-// This is the Init which should inevitably be called
-void ModelSpace::Init(std::map<std::array<int, 4>, double> hole_list, std::set<std::array<int, 4>> core_list, std::set<std::array<int, 4>> valence_list)
+void ModelSpace::SetBasisType(std::string s)
 {
-
-  ClearVectors();
-  OneBodyJmax = 0;
-  TwoBodyJmax = 0;
-  ThreeBodyJmax = 0;
-  nTwoBodyChannels = 0;
-
-  // Make sure no orbits are both core and valence
-  for (auto &c : core_list)
-  {
-    if (find(valence_list.begin(), valence_list.end(), c) != valence_list.end())
-      std::cout << "!!!!!!!!!!!!! ModelSpace::Init : Conflicting definition. Orbit (" << c[0] << " " << c[1] << " " << c[2] << " " << c[3] << ") is in core and valence spaces." << std::endl;
-  }
-
-  std::vector<int> IsospinList = {-1, 1};
-  if (single_species)
-    IsospinList.pop_back(); // just use tz = -1 in this case
-
-  Orbits.resize(0);
-  OrbitLookup.clear(); // if we've resized Orbits to zero, there's nothing to point to or look up...
-
-  for (int N = 0; N <= Emax; ++N)
-  {
-    for (int l = N; l >= 0; l -= 2)
-    {
-      if (l > Lmax)
-        continue;
-      int n = (N - l) / 2;
-      for (int j2 = 2 * l + 1; j2 >= 2 * l - 1 and j2 > 0; j2 -= 2)
-      {
-        for (int tz : IsospinList)
-        {
-          // check if this is a non-hole-type orbit and if we're above the EmaxUnocc cut.
-
-          if (((2 * n + l) > EmaxUnocc) and (hole_quantum_numbers.find({l, j2}) == hole_quantum_numbers.end()))
-            continue;
-
-          double occ = (hole_list.find({n, l, j2, tz}) != hole_list.end()) ? hole_list.at({n, l, j2, tz}) : 0;
-          int cvq = 2;
-          if (core_list.find({n, l, j2, tz}) != core_list.end())
-            cvq = 0;
-          else if (valence_list.find({n, l, j2, tz}) != valence_list.end())
-            cvq = 1;
-
-          AddOrbit(n, l, j2, tz, occ, cvq); // First, add the orbit to make sure it's in the lookup tables
-        }
-      }
-    }
-  }
-  norbits = all_orbits.size();
-  norbits_3body_ = orbits_3body_space_.size();
-
-  Aref = GetAref();
-  Zref = GetZref();
-  Acore = GetAcore();
-  Zcore = GetZcore();
-
-  FindEFermi();
-  SetTargetMass(Aref);
-  SetTargetZ(Zref);
-  SetupKets();
-  Setup3bKets();
+   basis=s;
 }
 
-void ModelSpace::InitSingleSpecies(int emax, std::string reference, std::string valence)
+void ModelSpace::SetFillingScheme(std::string s)
 {
-  single_species = true;
-  ClearVectors();
-  GetAZfromString(reference, Aref, Zref);
-  std::map<std::array<int, 4>, double> hole_list = GetOrbitsAZ(Aref, Zref);
-  Init(emax, hole_list, valence);
+   filling_scheme=s;
 }
+
+void ModelSpace::SetSystemType(std::string s)
+{
+   system=s;
+   if (system=="atomic")
+   {
+     single_species=true;
+   }
+}
+
+
 
 double ModelSpace::CountInSet(const std::set<index_t> &orbits, bool occupation_weights) const
 {
@@ -513,9 +729,10 @@ void ModelSpace::SetLmax(int l)
     Orbit &oh = GetOrbit(h);
     if (oh.l > Lmax)
     {
-      std::cout << "!!! NOT GOOD. Hole state " << h << " has l = " << oh.l
-                << "  which is bigger than Lmax = " << Lmax << " ... dying now. " << std::endl;
-      exit(0);
+      std::ostringstream oss;
+      oss << "!!! NOT GOOD. Hole state " << h << " has l = " << oh.l
+          << "  which is bigger than Lmax = " << Lmax ;
+      throw std::domain_error(oss.str());
     }
     the_hole_list[{oh.n, oh.l, oh.j2, oh.tz2}] = oh.occ;
   }
@@ -524,9 +741,10 @@ void ModelSpace::SetLmax(int l)
     Orbit &oc = GetOrbit(c);
     if (oc.l > Lmax)
     {
-      std::cout << "!!! NOT GOOD. Core state " << c << " has l = " << oc.l
-                << "  which is bigger than Lmax = " << Lmax << " ... dying now. " << std::endl;
-      exit(0);
+      std::ostringstream oss;
+      oss << "!!! NOT GOOD. Core state " << c << " has l = " << oc.l
+          << "  which is bigger than Lmax = " << Lmax ;
+      throw std::domain_error( oss.str() );
     }
     the_core_list.insert({oc.n, oc.l, oc.j2, oc.tz2});
   }
@@ -547,7 +765,7 @@ void ModelSpace::SetLmax(int l)
 std::vector<std::array<int, 4>> ModelSpace::String2Qnumbers(std::vector<std::string> vs)
 {
   std::vector<std::array<int, 4>> vi;
-  std::vector<char> l_list = {'s', 'p', 'd', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o'};
+  std::vector<char> l_list = {'s', 'p', 'd', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q','r','s','t','u','v','w','x','y','z'};
 
   for (auto &s : vs)
   {
@@ -631,8 +849,14 @@ std::map<std::array<int, 4>, double> ModelSpace::GetOrbitsAZ(double A, double Z)
   return GetOrbitsAZ(A, Z, blank);
 }
 
-std::map<std::array<int, 4>, double> ModelSpace::GetOrbitsAZ(double A, double Z, std::set<std::array<int, 4>> &valence_list)
+// In this version, we can pass in some excluded orbits. This is usefull if we're using this routine to identify
+// which orbits should go in the core, and we've specified which orbits are valence. We don't want any orbits
+// to be both in the core and in the valence, so we skip those. I imagine this is really an edge case, and if there
+// are some valence orbits which should have been filled first, there will be trouble at some point.
+//std::map<std::array<int, 4>, double> ModelSpace::GetOrbitsAZ(double A, double Z, std::set<std::array<int, 4>> &valence_list)
+std::map<std::array<int, 4>, double> ModelSpace::GetOrbitsAZ(double A, double Z, std::set<std::array<int, 4>> &excluded )
 {
+  if (system=="atomic") return GetAtomicOrbitals( A );
   double zz = 0;
   double nn = 0; // unfortunate there are so many n's here...
   std::map<std::array<int, 4>, double> holesAZ;
@@ -646,19 +870,20 @@ std::map<std::array<int, 4>, double> ModelSpace::GetOrbitsAZ(double A, double Z,
       std::array<int, 4> proton_qnumbers = {n, l, j2, -1};
       std::array<int, 4> neutron_qnumbers = {n, l, j2, +1};
 
-      if (zz < Z and (std::find(valence_list.begin(), valence_list.end(), proton_qnumbers) == valence_list.end()))
+      if (zz < Z and (std::find(excluded.begin(), excluded.end(), proton_qnumbers) == excluded.end()))
       {
         double dz = std::min(Z - zz, j2 + 1.);
         holesAZ[{n, l, j2, -1}] = dz / (j2 + 1.0);
         zz += dz;
       }
-      if (nn < A - Z and (std::find(valence_list.begin(), valence_list.end(), neutron_qnumbers) == valence_list.end()))
+      if (nn < A - Z and (std::find(excluded.begin(), excluded.end(), neutron_qnumbers) == excluded.end()))
       {
         double dn = std::min(A - Z - nn, j2 + 1.);
         holesAZ[{n, l, j2, 1}] = dn / (j2 + 1.0);
         nn += dn;
       }
-      if (zz == Z and nn == A - Z)
+//      if (zz == Z and nn == A - Z)
+      if ( std::abs(zz - Z)<1e-4 and std::abs( nn - (A - Z))<1e-4)
       {
         return holesAZ; // We're all done here.
       }
@@ -667,6 +892,74 @@ std::map<std::array<int, 4>, double> ModelSpace::GetOrbitsAZ(double A, double Z,
   std::cout << "Trouble! Model space not big enough to fill A=" << A << " Z=" << Z << "  emax = " << Emax << std::endl;
   return holesAZ;
 }
+
+
+
+std::map<std::array<int,4> ,double> ModelSpace::GetAtomicOrbitals(int N_ele)
+{
+  //
+  // K:  0s
+  // L:  1s                                     1p 1p 1p
+  // M:  2s                                     2p 2p 2p
+  // N:  3s                      2d 2d 2d 2d 2d 3p 3p 3p
+  // O:  4s                      3d 3d 3d 3d 3d 4p 4p 4p
+  // P:  5s 3f 3f 3f 3f 3f 3f 3f 4d 4d 4d 4d 4d 5p 5p 5p
+  // Q:  6s 4f 4f 4f 4f 4f 4f 4f 5d 5d 5d 5d 5d 6p 6p 6p
+  //
+  // e = n + l
+  int N = 0;
+  std::map<std::array<int,4>,double> holes;
+  std::cout << "in " << __func__ << " N_ele = " << N_ele << " Emax = " << Emax << std::endl;
+  for (int e=0; e<=Emax; ++e)
+  {
+    int d = std::min(N_ele-N, 2); // n=e, l=0
+//    auto ind1 = Index1(e,0,1,-1);
+//    std::cout << "   d = " << d << " ind1 = " << ind1 << std::endl;;
+    holes[{e, 0, 1, -1}] = d * 0.5;
+    N += d;
+//    std::cout << " line " << __LINE__ << " e = " << e << " N =  "<< N << std::endl;
+    if(N==N_ele) return holes;
+    for (int l=e; l>=1; --l)
+    {
+      std::cout << __func__ << " l = " << l << std::endl;
+      int n = e - l - std::max(0,l-1);
+      if(n < 0) continue;
+
+      // LS scheme
+      if(filling_scheme=="LS" or filling_scheme=="ls")
+      {
+        d = std::min(N_ele-N, 2*(2*l+1));
+        if(l==0) holes[{n, l, 1, -1}] = d / 2;
+        if(l>0) {
+//          holes[Index1(n, l, 2*l-1, -1)] = d / (2*(2*l+1.0));
+//          holes[Index1(n, l, 2*l+1, -1)] = d / (2*(2*l+1.0));
+          holes[{n, l, 2*l-1, -1}] = d / (2*(2*l+1.0));
+          holes[{n, l, 2*l+1, -1}] = d / (2*(2*l+1.0));
+        }
+        N += d;
+        if(N==N_ele) return holes;
+      }
+
+      std::cout << __func__ << " filling_scheme = " << filling_scheme << std::endl;
+      // jj scheme
+      if(filling_scheme=="JJ" or filling_scheme=="jj")
+      {
+        for (int j2=std::abs(2*l-1); j2<=2*l+1; j2+=2)
+        {
+          d = std::min(N_ele-N, j2+1);
+//          holes[Index1(n, l, j2, -1)] = d / (j2+1.0);
+          holes[{n, l, j2, -1}] = d / (j2+1.0);
+          N += d;
+          if(N==N_ele) return holes;
+        }
+      }
+    }
+  }
+  std::cout << "Something seems wrong in GetAtomicOrbitals, N=" << N << std::endl;
+  return holes;
+}
+
+
 
 /// Find the valence space of one single major oscillator shell each for protons and neutrons (not necessarily
 /// the same shell for both) which contains the naive shell-model ground state of the reference.
@@ -711,6 +1004,59 @@ void ModelSpace::Get0hwSpace(int Aref, int Zref, std::set<std::array<int, 4>> &c
     }
   }
 }
+
+
+void ModelSpace::GetAtomicValenceSpace(int N_ele, std::set<std::array<int, 4>> &core_list, std::set<std::array<int, 4>> &valence_list)
+{
+  //
+  // K:  0s
+  // L:  1s                                     1p 1p 1p
+  // M:  2s                                     2p 2p 2p
+  // N:  3s                      2d 2d 2d 2d 2d 3p 3p 3p
+  // O:  4s                      3d 3d 3d 3d 3d 4p 4p 4p
+  // P:  5s 3f 3f 3f 3f 3f 3f 3f 4d 4d 4d 4d 4d 5p 5p 5p
+  // Q:  6s 4f 4f 4f 4f 4f 4f 4f 5d 5d 5d 5d 5d 6p 6p 6p
+  //
+  // e = n + l
+  int e_core = 0;
+  int e_valence = 0;
+  int N = 0;
+  for (int e=0; e<=Emax; ++e) {
+    e_core = e;
+    N += 2;
+    for (int l=e; l>=1; --l){
+      int n = e - l - std::max(0,l-1);
+      if(n < 0) continue;
+      for (int j2=std::abs(2*l-1); j2<=2*l+1; j2+=2) {
+        N += j2+1;
+      }
+    }
+    if(N_ele - N < 0) break;
+  }
+  e_core -= 1;
+  e_valence = e_core + 1;
+  for (int e=0; e<=e_core; ++e) {
+    core_list.insert({e,0,1,-1});
+    for (int l=e; l>=1; --l){
+      int n = e - l - std::max(0,l-1);
+      if(n < 0) continue;
+      for (int j2=std::abs(2*l-1); j2<=2*l+1; j2+=2) {
+        core_list.insert({n,l,j2,-1});
+      }
+    }
+  }
+  valence_list.insert({e_valence,0,1,-1});
+  for (int l=e_valence; l>=1; --l){
+    int n = e_valence - l - std::max(0,l-1);
+    if(n < 0) continue;
+    for (int j2=std::abs(2*l-1); j2<=2*l+1; j2+=2) {
+      valence_list.insert({n,l,j2,-1});
+    }
+  }
+}
+
+
+
 
 void ModelSpace::GetjjSpace(int Aref, int Zref, std::set<std::array<int, 4>> &core_list, std::set<std::array<int, 4>> &valence_list)
 {
@@ -802,35 +1148,12 @@ void ModelSpace::SetReference(std::set<index_t> new_reference)
   for (auto h : new_reference)
     newref[h] = 1.0;
   SetReference(newref);
-  //  std::map<std::array<int,4>,double> hlist ;
-  //  std::set<std::array<int,4>> clist ;
-  //  std::set<std::array<int,4>> vlist ;
-  //  for ( auto h : new_reference )
-  //  {
-  //    Orbit& oh = GetOrbit(h);
-  //    hlist[ {oh.n, oh.l, oh.j2, oh.tz2}]  = 1.0;
-  //  }
-  //  for ( auto c : core )
-  //  {
-  //    Orbit& oc = GetOrbit(c);
-  //    clist.insert( {oc.n, oc.l, oc.j2, oc.tz2} );
-  //  }
-  //  for ( auto v : valence )
-  //  {
-  //    Orbit& ov = GetOrbit(v);
-  //    vlist.insert( {ov.n, ov.l, ov.j2, ov.tz2} );
-  //  }
-  //
-  //
-  //  ClearVectors();
-  //  Init( hlist,clist,vlist);
 }
 
 void ModelSpace::SetReference(std::map<index_t, double> new_reference)
 {
   std::map<std::array<int, 4>, double> hlist;
-  std::set<std::array<int, 4>> clist;
-  std::set<std::array<int, 4>> vlist;
+  std::set<std::array<int, 4>> clist, vlist;
   for (auto &iterh : new_reference)
   {
     Orbit &oh = GetOrbit(iterh.first);
@@ -851,8 +1174,7 @@ void ModelSpace::SetReference(std::map<index_t, double> new_reference)
 
 void ModelSpace::SetReference(std::string new_reference)
 {
-  std::set<std::array<int, 4>> clist;
-  std::set<std::array<int, 4>> vlist;
+  std::set<std::array<int, 4>> clist, vlist;
   for (auto c : core)
   {
     Orbit &oc = GetOrbit(c);
@@ -922,6 +1244,7 @@ ModelSpace ModelSpace::operator=(const ModelSpace &ms)
   return ModelSpace(*this);
 }
 
+/*
 ModelSpace ModelSpace::operator=(ModelSpace &&ms)
 {
   holes = std::move(ms.holes);
@@ -977,6 +1300,7 @@ ModelSpace ModelSpace::operator=(ModelSpace &&ms)
     tbc_cc.modelspace = NULL;
   return ModelSpace(*this);
 }
+*/
 
 Orbit &ModelSpace::GetOrbit(int i)
 {
@@ -1050,26 +1374,6 @@ void ModelSpace::AddOrbit(int n, int l, int j2, int tz2, double occ, int cvq)
     vec_insert(orbits_3body_space_,ind);
   }
 
-//  if (occ < OCC_CUT)
-////    particles.insert(ind);
-//    vec_insert( particles, ind);
-//  else
-//    holes.insert(ind);
-//  if (cvq == 0)
-//    core.insert(ind);
-//  if (cvq == 1)
-//    valence.insert(ind);
-//  if (cvq == 2)
-//    qspace.insert(ind);
-//  if (tz2 < 0)
-//    proton_orbits.insert(ind);
-//  if (tz2 > 0)
-//    neutron_orbits.insert(ind);
-//  all_orbits.insert(ind);
-//  if (2 * n + l <= emax_3body_)
-//  {
-//    orbits_3body_space_.insert(ind);
-//  }
 
   norbits = all_orbits.size();
   norbits_3body_ = orbits_3body_space_.size();
@@ -1209,14 +1513,7 @@ size_t ModelSpace::Index1_hash(int n, int l, int j2, int tz2) const
 
 size_t ModelSpace::Index2(size_t p, size_t q) const
 {
-  if (single_species)
-  {
     return p * (2 * all_orbits.size() - 1 - p) / 2 + q;
-  }
-  else
-  {
-    return p * (2 * all_orbits.size() - 1 - p) / 2 + q;
-  }
 }
 
 void ModelSpace::SetupKets()
@@ -2010,17 +2307,19 @@ void ModelSpace::PreCalculateMoshinsky()
     return;
   AngMom::FillFactorialLists(170); // beyond 170, we get inf anyway...
   double t_start = omp_get_wtime();
-  std::cout << "Calculating moshinsky with Lmax = " << Lmax << std::endl;
+  std::cout << __FILE__ << "  " << __func__ << " with Lmax = " << Lmax << std::endl;
+  int twobodyEmax = E2max;
+  if (system=="atomic") twobodyEmax = 2*E2max;
 
   // generating all the keys is fast, so we do this first without parallelization
   std::vector<uint64_t> KEYS;
-  for (int N = 0; N <= E2max / 2; ++N)
+  for (int N = 0; N <= twobodyEmax / 2; ++N)
   {
-    for (int n = 0; n <= std::min(N, E2max / 2 - N); ++n)
+    for (int n = 0; n <= std::min(N, twobodyEmax / 2 - N); ++n)
     {
-      for (int Lam = 0; Lam <= E2max - 2 * N - 2 * n; ++Lam)
+      for (int Lam = 0; Lam <= twobodyEmax - 2 * N - 2 * n; ++Lam)
       {
-        int lam_max = N == n ? std::min(Lam, E2max - 2 * N - 2 * n - Lam) : E2max - 2 * N - 2 * n - Lam;
+        int lam_max = N == n ? std::min(Lam, twobodyEmax - 2 * N - 2 * n - Lam) : twobodyEmax - 2 * N - 2 * n - Lam;
         for (int lam = 0; lam <= lam_max; ++lam)
         {
           int e2 = 2 * N + Lam + 2 * n + lam;
@@ -2045,6 +2344,7 @@ void ModelSpace::PreCalculateMoshinsky()
                   if ((l1 > Lmax or l2 > Lmax) and (lam > Lmax and Lam > Lmax))
                     continue;
 
+                  if ( system=="atomic" and (n1+l1+n2+l2)>E2max and (N+Lam+n+lam)>E2max) continue;
                   uint64_t key = MoshinskyHash(N, Lam, n, lam, n1, l1, n2, l2, L);
                   KEYS.push_back(key);
                   MoshList[key] = 0.; // Make sure eveything's in there to avoid a rehash in the parallel loop
@@ -2113,15 +2413,18 @@ double ModelSpace::GetMoshinsky(int N, int Lam, int n, int lam, int n1, int l1, 
   auto it = MoshList.find(key);
   if (it != MoshList.end())
     return it->second * phase_mosh;
-  if (omp_get_num_threads() > 1)
-  {
-    std::cout << "TROUBLE IN MOSHINSKY LAND!!!!!    <" << N << " " << Lam << " " << n << " " << lam << " | " << n1 << " " << l1 << " " << n2 << " " << l2 << ">_" << L << std::endl;
-  }
 
   // if we didn't find it, we need to calculate it.
   double mosh = AngMom::Moshinsky(N, Lam, n, lam, n1, l1, n2, l2, L);
+  if (omp_get_num_threads() > 1)
+  {
+    std::cout << "TROUBLE IN MOSHINSKY LAND!!!!!    <" << N << " " << Lam << " " << n << " " << lam << " | " << n1 << " " << l1 << " " << n2 << " " << l2 << ">_" << L  << " = " << mosh   << std::endl;
+  }
+  else
+  {
+    MoshList[key] = mosh;
+  }
   //   #pragma omp atomic
-  MoshList[key] = mosh;
   return mosh * phase_mosh;
 }
 
@@ -2141,132 +2444,19 @@ double ModelSpace::GetNineJ(double j1, double j2, double J12, double j3, double 
   for (int twox = twoxmin; twox <= twoxmax; twox += 2)
   {
     double x = 0.5 * twox;
-    //     ninej += AngMom::phase(twox) * (twox+1) * AngMom::SixJ( j1,j2,J12, J34,J,x) * AngMom::SixJ(j3,j4,J34, j2,x,J24) * AngMom::SixJ(J13,J24,J, x, j1,j3);
     ninej += AngMom::phase(twox) * (twox + 1) * GetSixJ(j1, j2, J12, J34, J, x) * GetSixJ(j3, j4, J34, j2, x, J24) * GetSixJ(J13, J24, J, x, j1, j3);
   }
-  //  double ninej = AngMom::NineJ(j1,j2,J12,j3,j4,J34,J13,J24,J);
 
   if (omp_get_num_threads() < 2)
   {
 #pragma omp critical
     NineJList[key] = ninej;
   }
-  //  else
-  //  {
-  // #pragma omp critical
-  //   {
-  //    uint64_t Q[9];
-  //    NineJUnHash( key, Q[0],Q[1],Q[2],Q[3],Q[4],Q[5],Q[6],Q[7],Q[8]);
-  //    std::cout << "DANGER!!!!!!!  Updating NineJList inside a parellel loop breaks thread safety!" << std::endl;
-  //    std::cout << "  I shouldn't be here in GetNineJ(";
-  //    for (int i = 0; i < 9; i++)
-  //      std::cout << std::setprecision(1) << std::fixed << jlist[i] << " ";
-  //
-  //    std::cout << "). key = " << std::hex << key << "   ninej = " << std::dec << ninej << std::endl;
-  //    std::cout << "Unhashing I get ";
-  //    for (int i=0; i<9; i++) std::cout << Q[i] << " " ;
-  //    std::cout << std::endl;
-  //    profiler.counter["N_CalcNineJ_in_Parallel_loop"] += 1;
-  //    exit(EXIT_FAILURE);
-  //   }
-  //  }
 
   return ninej;
 }
 
-/*
-double ModelSpace::GetNineJ(double j1, double j2, double J12, double j3, double j4, double J34, double J13, double J24, double J)
-{
-  uint64_t k1 = 2 * j1;
-  uint64_t k2 = 2 * j2;
-  uint64_t K12 = 2 * J12;
-  uint64_t k3 = 2 * j3;
-  uint64_t k4 = 2 * j4;
-  uint64_t K34 = 2 * J34;
-  uint64_t K13 = 2 * J13;
-  uint64_t K24 = 2 * J24;
-  uint64_t K = 2 * J;
 
-  std::array<uint64_t, 9> klist = {k1, k2, K12, k3, k4, K34, K13, K24, K};
-  std::array<double, 9> jlist = {j1, j2, J12, j3, j4, J34, J13, J24, J};
-  int imin = std::min_element(klist.begin(), klist.end()) - klist.begin();
-  switch (imin)
-  {
-  case 0:
-    klist = {k4, K34, k3, K24, K, K13, k2, K12, k1};
-    jlist = {j4, J34, j3, J24, J, J13, j2, J12, j1};
-    break;
-  case 1:
-    klist = {K13, K, K24, k3, K34, k4, k1, K12, k2};
-    jlist = {J13, J, J24, j3, J34, j4, j1, J12, j2};
-    break;
-  case 2:
-    klist = {k3, k4, K34, K13, K24, K, k1, k2, K12};
-    jlist = {j3, j4, J34, J13, J24, J, j1, j2, J12};
-    break;
-  case 3:
-    klist = {K12, k2, k1, K, K24, K13, K34, k4, k3};
-    jlist = {J12, j2, j1, J, J24, J13, J34, j4, j3};
-    break;
-  case 4:
-    klist = {k1, K12, k2, K13, K, K24, k3, K34, k4};
-    jlist = {j1, J12, j2, J13, J, J24, j3, J34, j4};
-    break;
-  case 5:
-    klist = {K13, K24, K, k1, k2, K12, k3, k4, K34};
-    jlist = {J13, J24, J, j1, j2, J12, j3, j4, J34};
-    break;
-  case 6:
-    klist = {k2, K12, k1, k4, K34, k3, K24, K, K13};
-    jlist = {j2, J12, j1, j4, J34, j3, J24, J, J13};
-    break;
-  case 7:
-    klist = {K12, k1, k2, K34, k3, k4, K, K13, K24};
-    jlist = {J12, j1, j2, J34, j3, j4, J, J13, J24};
-    break;
-  case 8:
-    break;
-  }
-
-//  uint64_t key = NineJHash(j1, j2, J12, j3, j4, J34, J13, J24, J);
-//  uint64_t key = NineJHash(k1, k2, K12, k3, k4, K34, K13, K24, K);
-  uint64_t key = NineJHash(jlist[0], jlist[1], jlist[2], jlist[3], jlist[4], jlist[5], jlist[6], jlist[7], jlist[8]);
-  auto it = NineJList.find(key);
-  if (it != NineJList.end())
-  {
-    return it->second;
-  }
-
-  double ninej = AngMom::NineJ(jlist[0], jlist[1], jlist[2], jlist[3], jlist[4], jlist[5], jlist[6], jlist[7], jlist[8]);
-
-  if (omp_get_num_threads() < 2)
-  {
-#pragma omp critical
-    NineJList[key] = ninej;
-  }
-  else
-  {
-#pragma omp critical
-   {
-    uint64_t Q[9];
-    NineJUnHash( key, Q[0],Q[1],Q[2],Q[3],Q[4],Q[5],Q[6],Q[7],Q[8]);
-    std::cout << "DANGER!!!!!!!  Updating NineJList inside a parellel loop breaks thread safety!" << std::endl;
-    std::cout << "  I shouldn't be here in GetNineJ(";
-    for (int i = 0; i < 9; i++)
-      std::cout << std::setprecision(1) << std::fixed << jlist[i] << " ";
-
-    std::cout << "). key = " << std::hex << key << "   ninej = " << std::dec << ninej << std::endl;
-    std::cout << "Unhashing I get ";
-    for (int i=0; i<9; i++) std::cout << Q[i] << " " ;
-    std::cout << std::endl;
-    profiler.counter["N_CalcNineJ_in_Parallel_loop"] += 1;
-    exit(EXIT_FAILURE);
-   }
-  }
-
-  return ninej;
-}
-*/
 
 std::vector<size_t> &ModelSpace::GetPandyaLookup(int rank_J, int rank_T, int parity)
 {
@@ -2314,7 +2504,7 @@ void ModelSpace::CalculatePandyaLookup(int rank_J, int rank_T, int parity)
 
 void ModelSpace::Print()
 {
-  std::cout << "Emax E2max E3max Lmax L2max L3max: " << Emax << " " << E2max << " " << E3max << " " << Lmax << " " << Lmax2 << " " << Lmax3 << std::endl;
+  std::cout << "Emax E2max E3max Emax3b  Lmax L2max L3max: " << Emax << " " << E2max << " " << E3max << " " << emax_3body_ << "  " << Lmax << " " << Lmax2 << " " << Lmax3 << std::endl;
   std::cout << "OneBodyJmax TwoBodyJmax ThreeBodyJmax EmaxUnocc: "
             << " " << OneBodyJmax << " " << TwoBodyJmax << " " << ThreeBodyJmax << " " << EmaxUnocc << std::endl;
   std::cout << "hw TargetMass TargetZ Aref Zref Acore Zcore " << hbar_omega << " " << target_mass << " " << target_Z << " " << Aref << " " << Zref << " " << Acore << " " << Zcore << std::endl;

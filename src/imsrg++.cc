@@ -329,7 +329,12 @@ int main(int argc, char** argv)
   }
 
 
-  ModelSpace modelspace = ( reference=="default" ? ModelSpace(eMax,valence_space) : ModelSpace(eMax,reference,valence_space) );
+//  ModelSpace modelspace = ( reference=="default" ? ModelSpace(eMax,valence_space) : ModelSpace(eMax,reference,valence_space) );
+  if ( reference == "default")
+  {
+     throw std::runtime_error("No longer accepting reference=default.");
+  }
+  ModelSpace modelspace(eMax,reference,valence_space) ;
 
 //  std::cout << __LINE__ << "  constructed modelspace " << std::endl;
   modelspace.SetE3max(E3max);
@@ -346,12 +351,14 @@ int main(int argc, char** argv)
 
   if (physical_system == "atomic")
   {
-    modelspace.InitSingleSpecies(eMax, reference, valence_space);
+    modelspace.InitSingleSpecies( reference, valence_space);
+//    modelspace.InitSingleSpecies(eMax, reference, valence_space);
   }
 
   if (occ_file != "none" and occ_file != "" )
   {
-    modelspace.Init_occ_from_file(eMax,valence_space,occ_file);
+    modelspace.Init_occ_from_file(valence_space,occ_file);
+//    modelspace.Init_occ_from_file(eMax,valence_space,occ_file);
   }
 
 
@@ -609,14 +616,15 @@ int main(int argc, char** argv)
 
 //     ModelSpace modelspace_imsrg = modelspace;
      std::cout << "Truncating modelspace for IMSRG calculation: emax e2max e3max  ->  " << eMax_imsrg << " " << e2Max_imsrg << " " << e3Max_imsrg << std::endl;
+     modelspace_imsrg = ModelSpace(eMax_imsrg, reference, valence_space);
      modelspace_imsrg.SetEmax( eMax_imsrg);
      modelspace_imsrg.SetE2max( e2Max_imsrg);
      modelspace_imsrg.SetE3max( e3Max_imsrg);
      modelspace_imsrg.SetEmax3Body( eMax_3body_imsrg );
-     modelspace_imsrg.Init( eMax_imsrg, reference, valence_space);
+//     modelspace_imsrg.Init( eMax_imsrg, reference, valence_space);
    //  if (emax_unocc>0) modelspace_imsrg.SetEmaxUnocc(emax_unocc);
-     if (physical_system == "atomic") modelspace_imsrg.InitSingleSpecies(eMax_imsrg, reference, valence_space);
-     if (occ_file != "none" and occ_file != "" ) modelspace_imsrg.Init_occ_from_file(eMax_imsrg,valence_space,occ_file);
+     if (physical_system == "atomic") modelspace_imsrg.InitSingleSpecies( reference, valence_space);
+     if (occ_file != "none" and occ_file != "" ) modelspace_imsrg.Init_occ_from_file( valence_space,occ_file);
 //     if (physical_system == "atomic") modelspace_imsrg.InitSingleSpecies(eMax_imsrg, eMax_imsrg, e3Max_imsrg, reference, valence_space);
 //     if (occ_file != "none" and occ_file != "" ) modelspace_imsrg.Init_occ_from_file(eMax_imsrg,e2Max_imsrg,e3Max_imsrg,valence_space,occ_file);
 

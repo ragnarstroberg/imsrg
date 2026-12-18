@@ -250,6 +250,9 @@ class ModelSpace
    static Orbit NULL_ORBIT;
 
    // Data members
+   std::string basis = "HO"; // basis function, Hy, HO, Laguerre, ...
+   std::string filling_scheme = "jj"; //could be LS
+   std::string system = "nuclear"; // could be nuclear, atomic
 
    int Emax; // maximum 2*n + l
    int E2max; // cut on 2-particle eneriges
@@ -261,7 +264,8 @@ class ModelSpace
    int TwoBodyJmax; // maximum J for a 2-body state
    int ThreeBodyJmax; // maximum J for a 3-body state (not used)?
    int EmaxUnocc; // Separate emax cut for orbits with l,j,tz that aren't present in the HF reference
-   private:
+//   private:
+   protected:
    // Different emax for the treatment of 3-body part. Setting this to Emax is a reasonable default.
    int emax_3body_ = Emax;
    public:
@@ -381,45 +385,53 @@ class ModelSpace
 
    // Constructors
    ModelSpace();
+   ModelSpace(int emax);
    ModelSpace(const ModelSpace&); // copy constructor
-   ModelSpace( ModelSpace&&); // move constructor
+//   ModelSpace( ModelSpace&&); // move constructor
    ModelSpace(int emax, std::vector<std::string> hole_list, std::vector<std::string> valence_list);
    ModelSpace(int emax, std::vector<std::string> hole_list, std::vector<std::string> core_list, std::vector<std::string> valence_list);
    ModelSpace(int emax, std::string reference, std::string valence);
-   ModelSpace(int emax, std::string reference);
+//   ModelSpace(int emax, std::string reference);
    ModelSpace(int emax, int emax_3body, std::string reference, std::string valence);
 
 
    // Overloaded operators
    ModelSpace operator=(const ModelSpace&); 
-   ModelSpace operator=(ModelSpace&&); 
+//   ModelSpace operator=(ModelSpace&&); 
 
    // Methods
 
 //   void SetUpOrbits( );
 
-   void Init(int emax, std::string reference, std::string valence);
+  void Initialize(int  emax, std::string reference, std::string valence);
+  void Initialize(int emax, std::vector<std::string> hole_list, std::vector<std::string> core_list, std::vector<std::string> valence_list);
+//   void Init(int emax, std::string reference, std::string valence);
 //   void Init(int emax, std::map<index_t,double> hole_list, std::string valence);
-   void Init(int emax, std::map<std::array<int,4>,double> hole_list, std::string valence);
+//   void Init(int emax, std::map<std::array<int,4>,double> hole_list, std::string valence);
 //   void Init(int emax, std::map<index_t,double> hole_list, std::vector<index_t> core_list, std::vector<index_t> valence_list);// keep this for backward-compatibility
 //   void Init(int emax, std::map<index_t,double> hole_list, std::set<index_t> core_list, std::set<index_t> valence_list);
    void Init( std::map<std::array<int,4>,double> hole_list, std::set<std::array<int,4>> core_list, std::set<std::array<int,4>> valence_list);
-   void Init(int emax, std::vector<std::string> hole_list, std::vector<std::string> core_list, std::vector<std::string> valence_list);// backward-compatibility
-   void Init_occ_from_file(int emax, std::string valence, std::string occ_file);
-   void InitSingleSpecies( int emax, std::string reference, std::string valence); // Work with just one type of fermion
+//   void Init(int emax, std::vector<std::string> hole_list, std::vector<std::string> core_list, std::vector<std::string> valence_list);// backward-compatibility
+//   void Init_occ_from_file(int emax, std::string valence, std::string occ_file);
+   void Init_occ_from_file( std::string valence, std::string occ_file);
+   void InitSingleSpecies(  std::string reference, std::string valence); // Work with just one type of fermion
+//   void InitSingleSpecies( int emax, std::string reference, std::string valence); // Work with just one type of fermion
 
 
 //   std::map<index_t,double> GetOrbitsAZ(int A, int Z);
 //   std::map<std::array<int,4>,double> GetOrbitsAZ(int A, int Z);
    std::map<std::array<int,4>,double> GetOrbitsAZ(double A, double Z);
-   std::map<std::array<int,4>,double> GetOrbitsAZ(double A, double Z, std::set<std::array<int,4>>& valence_list);
+   std::map<std::array<int,4>,double> GetOrbitsAZ(double A, double Z, std::set<std::array<int,4>>& excluded);
+   std::map<std::array<int,4> ,double> GetAtomicOrbitals(int N_ele);
    void GetAZfromString(std::string str, double& A, double& Z);
+   void GetValenceFromString( std::string valence ,std::set<std::array<int,4>>& core_list, std::set<std::array<int,4>>& valence_list );
 //   void GetAZfromString(std::string str, int& A, int& Z);
    std::vector<std::array<int,4>> String2Qnumbers( std::vector<std::string> vs );
    std::vector<index_t> String2Index( std::vector<std::string> vs );
    std::string Index2String(index_t ind);
    void Get0hwSpace(int Aref, int Zref, std::set<std::array<int,4>>& core_list, std::set<std::array<int,4>>& valence_list);
    void GetjjSpace(int Aref, int Zref, std::set<std::array<int,4>>& core_list, std::set<std::array<int,4>>& valence_list);
+   void GetAtomicValenceSpace(int N_ele, std::set<std::array<int, 4>> &core_list, std::set<std::array<int, 4>> &valence_list);
 //   void Get0hwSpace(int Aref, int Zref, std::set<index_t>& core_list, std::set<index_t>& valence_list);
    void ParseCommaSeparatedValenceSpace(std::string valence, std::set<std::array<int,4>>& core_list, std::set<std::array<int,4>>& valence_list);
 //   void ParseCommaSeparatedValenceSpace(std::string valence, std::set<index_t>& core_list, std::set<index_t>& valence_list);
@@ -460,6 +472,13 @@ class ModelSpace
 //   double GetZref() const {return Zref;};
 //   int GetAref() const {return Aref;};
 //   int GetZref() const {return Zref;};
+
+   void SetBasisType(std::string s) ;
+   void SetFillingScheme(std::string s) ;
+   void SetSystemType(std::string s) ;
+   std::string GetBasisType()     const {return basis;};
+   std::string GetFillingScheme() const {return filling_scheme;};
+   std::string GetSystemType()    const {return system;};
 
    // Two helper functions for counting the number of particles in various sets of orbits, e.g. protons in the core.
    std::set<index_t> IntersectionOfSets( const std::set<index_t>& set1, const std::set<index_t>& set2) const ;

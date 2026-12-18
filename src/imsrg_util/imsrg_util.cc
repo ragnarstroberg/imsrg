@@ -2902,6 +2902,7 @@ Operator E0Op(ModelSpace& modelspace)
    double oscillator_b = sqrt(HBARC*HBARC/M_NUCLEON/modelspace.GetHbarOmega());
 
    int nmax = modelspace.GetEmax();
+   if (modelspace.GetSystemType()=="atomic") nmax = 2*modelspace.GetEmax();
    int lrelmax = modelspace.GetEmax();
    double tt_start = omp_get_wtime();
    std::unordered_map<size_t,double> RadialIntegrals;
@@ -2920,16 +2921,18 @@ Operator E0Op(ModelSpace& modelspace)
     }
    }
    VCoul.profiler.timer["ComputeCoulombIntegrals"] += omp_get_wtime() - tt_start;
+   std::cout << "Done Computing radial integrals" << std::endl;
 
 //   std::cout << "now the big loop... lrelmax = " << lrelmax << "  size of RadInt = " << RadialIntegrals.size()  << std::endl;
 
+   modelspace.PreCalculateMoshinsky();
 // Now the (antisymmetrized) two-body piece <ab| 1/r_rel |cd>
    int nchan = modelspace.GetNumberTwoBodyChannels();
    modelspace.PreCalculateMoshinsky();
 //   std::cout << "Done Precalculating Moshinsky." << std::endl;
    double sa,sb,sc,sd;
    sa=sb=sc=sd=0.5;
-//   #pragma omp parallel for schedule(dynamic,1)  // It would appear that something's not thread-safe in this routine...
+   #pragma omp parallel for schedule(dynamic,1)  // It would appear that something's not thread-safe in this routine...
    for (int ch=0; ch<nchan; ++ch)
    {
       TwoBodyChannel& tbc = modelspace.GetTwoBodyChannel(ch);
